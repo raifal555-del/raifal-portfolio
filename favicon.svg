@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#12140f"/>
-  <text x="8" y="44" fill="#c9a56a" font-family="Georgia, serif" font-size="28" font-weight="700">RA</text>
+  <rect width="64" height="64" fill="#f4f1eb"/>
+  <text x="10" y="46" fill="#2f3651" font-family="Georgia, serif" font-size="36" font-style="italic">ra</text>
 </svg>
