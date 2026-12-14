@@ -146,15 +146,17 @@ ol {
 .hero {
   min-height: calc(100vh - 4.4rem);
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 46vw);
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 42vw);
   align-items: center;
-  gap: 1.5rem;
-  padding: 0 0 0 10vw;
+  gap: 1rem;
+  padding: 0 4vw 0 10vw;
+  overflow: hidden;
 }
 
 .hero-copy {
   max-width: 30rem;
-  padding: 3rem 1.5rem 3rem 0;
+  padding: 3rem 1rem 3rem 0;
+  z-index: 1;
 }
 
 .hello {
@@ -218,19 +220,21 @@ ol {
 }
 
 .hero-photo {
-  position: relative;
-  align-self: stretch;
+  align-self: end;
   height: calc(100vh - 4.4rem);
-  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 48% 8%;
-  transform: scale(1.14);
-  transform-origin: 46% 12%;
+  width: min(48vh, 560px);
+  height: auto;
+  max-height: 94%;
+  object-fit: contain;
+  object-position: bottom center;
 }
 
 .panel,
@@ -557,15 +561,23 @@ ol {
     padding: 0 0 1.5rem;
     min-height: auto;
     gap: 0;
+    overflow: visible;
   }
 
   .hero-copy {
-    padding: 1.6rem 6vw 0;
+    padding: 1.2rem 6vw 0;
   }
 
   .hero-photo {
-    height: min(68vw, 420px);
+    height: auto;
     order: -1;
+    justify-content: center;
+    padding-top: 0.4rem;
+  }
+
+  .hero-photo img {
+    width: min(72vw, 320px);
+    max-height: none;
   }
 
   .panel {
