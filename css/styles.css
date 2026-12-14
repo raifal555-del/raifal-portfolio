@@ -230,9 +230,9 @@ ol {
 }
 
 .hero-photo img {
-  width: min(48vh, 560px);
-  height: auto;
-  max-height: 94%;
+  width: auto;
+  height: min(94vh, 920px);
+  max-width: 42vw;
   object-fit: contain;
   object-position: bottom center;
 }
@@ -576,8 +576,9 @@ ol {
   }
 
   .hero-photo img {
-    width: min(72vw, 320px);
-    max-height: none;
+    width: auto;
+    height: min(58vh, 520px);
+    max-width: 78vw;
   }
 
   .panel {
