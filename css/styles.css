@@ -224,14 +224,14 @@ ol {
   height: calc(100vh - 4.4rem);
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  /* justify-content: center; */
   overflow: visible;
   pointer-events: none;
 }
 
 .hero-photo img {
   width: auto;
-  height: min(94vh, 920px);
+  height: min(90vh, 920px);
   max-width: 42vw;
   object-fit: contain;
   object-position: bottom center;
