@@ -25,3 +25,7 @@ const toggleToTop = () => {
 };
 toggleToTop();
 window.addEventListener("scroll", toggleToTop, { passive: true });
+
+requestAnimationFrame(() => {
+  document.body.classList.add("is-ready");
+});
