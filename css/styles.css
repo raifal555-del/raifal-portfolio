@@ -264,7 +264,7 @@ ol {
 
 .hero-photo img {
   width: auto;
-  height: min(90vh, 920px);
+  height: min(88vh, 920px);
   max-width: 42vw;
   object-fit: contain;
   object-position: bottom center;
@@ -421,6 +421,11 @@ body.is-ready .social-rail {
   gap: 1.1rem;
 }
 
+.cards-personal {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 1.1rem;
+}
+
 .card {
   background: #fff;
   padding: 1.4rem 1.3rem 1.2rem;
@@ -436,7 +441,8 @@ body.is-ready .social-rail {
 }
 
 .card-personal .chips span {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: rgba(233, 236, 244, 0.82);
 }
 
 .card-kicker {
@@ -494,27 +500,99 @@ body.is-ready .social-rail {
   background-size: 28px 28px;
 }
 
+.timeline-wrap {
+  position: relative;
+  max-width: 48rem;
+  padding-left: 0.35rem;
+}
+
+.timeline-track,
+.timeline-route {
+  position: absolute;
+  left: 0.42rem;
+  top: 0.45rem;
+  width: 3px;
+  border-radius: 99px;
+}
+
+.timeline-track {
+  height: 0;
+  background: rgba(47, 54, 81, 0.16);
+}
+
+.timeline-route {
+  height: 0;
+  width: 4px;
+  left: 0.37rem;
+  background: linear-gradient(180deg, var(--coral), var(--navy));
+  transform-origin: top;
+  transition: height 0.55s ease;
+  z-index: 1;
+}
+
+.timeline > li:last-child {
+  padding-bottom: 0.35rem;
+}
+
 .timeline {
   list-style: none;
   padding: 0;
-  max-width: 48rem;
-  border-left: 3px solid var(--navy);
-}
-
-.timeline li {
-  padding: 0 0 2.2rem 1.4rem;
   position: relative;
+  z-index: 2;
 }
 
-.timeline li::before {
+.timeline > li {
+  padding: 0 0 2.2rem 1.6rem;
+  position: relative;
+  opacity: 0;
+  transform: translateX(28px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.timeline > li.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline > li::before {
   content: "";
   position: absolute;
-  left: -0.55rem;
-  top: 0.3rem;
-  width: 0.85rem;
-  height: 0.85rem;
+  left: -0.18rem;
+  top: 0.28rem;
+  width: 0.95rem;
+  height: 0.95rem;
   border-radius: 50%;
-  background: var(--navy);
+  background: #fff;
+  border: 3px solid var(--navy);
+  box-sizing: border-box;
+  transform: scale(0.4);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.timeline > li.is-in::before {
+  transform: scale(1);
+  background: var(--coral);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 6px rgba(228, 87, 46, 0.16);
+}
+
+.timeline > li.is-in.is-current::before {
+  animation: pin-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pin-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(228, 87, 46, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(228, 87, 46, 0.06);
+  }
 }
 
 .when {
@@ -533,9 +611,39 @@ body.is-ready .social-rail {
   color: var(--ink);
 }
 
-.timeline li li {
+.timeline > li ul li {
+  opacity: 0;
+  transform: translateY(10px);
   padding: 0;
   border: 0;
+}
+
+.timeline > li.is-in ul li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.timeline > li.is-in ul li:nth-child(1) {
+  transition-delay: 0.12s;
+}
+
+.timeline > li.is-in ul li:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.timeline > li.is-in ul li:nth-child(3) {
+  transition-delay: 0.28s;
+}
+
+.timeline > li.is-in ul li:nth-child(4) {
+  transition-delay: 0.36s;
+}
+
+.timeline > li.is-in ul li:nth-child(5) {
+  transition-delay: 0.44s;
 }
 
 .timeline li li::before {
@@ -736,5 +844,19 @@ body.is-ready .social-rail {
   body.is-ready .hero-photo img,
   body.is-ready .social-rail {
     animation: none;
+  }
+
+  .timeline > li,
+  .timeline > li ul li,
+  .timeline > li::before,
+  .timeline-route {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  .timeline-route {
+    height: calc(100% - 1.6rem);
   }
 }

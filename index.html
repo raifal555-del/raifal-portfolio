@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/styles.css?v=heroanim" />
+    <link rel="stylesheet" href="./css/styles.css?v=work3" />
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to work</a>
@@ -106,8 +106,8 @@
 
       <section id="work" class="panel">
         <h2>Things I worked on</h2>
-        <p class="section-note">Personal project first, then selected work from professional experience.</p>
-        <ol class="cards">
+        <p class="section-note">Personal projects first, then selected work from professional experience.</p>
+        <ol class="cards cards-personal">
           <li>
             <article class="card card-personal">
               <p class="card-kicker">Personal project</p>
@@ -121,6 +121,20 @@
               <a class="card-link" href="https://github.com/raifal555-del/foodiego" target="_blank" rel="noreferrer">View source</a>
             </article>
           </li>
+          <li>
+            <article class="card card-personal">
+              <p class="card-kicker">Personal project</p>
+              <h3>Job Radar</h3>
+              <p>
+                My own job-search portal: openings feed, role-focused CV
+                variants, application drafts, a tracker, and saved preferences.
+              </p>
+              <p class="chips"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Postgres</span></p>
+              <a class="card-link" href="https://github.com/raifal555-del/job-radar" target="_blank" rel="noreferrer">View source</a>
+            </article>
+          </li>
+        </ol>
+        <ol class="cards">
           <li>
             <article class="card">
               <h3>Industrial Factory Automation &amp; Message Queue Platform</h3>
@@ -197,7 +211,10 @@
 
       <section id="experience" class="panel timeline-panel">
         <h2>Experience</h2>
-        <ol class="timeline">
+        <div class="timeline-wrap">
+          <span class="timeline-track" aria-hidden="true"></span>
+          <span class="timeline-route" aria-hidden="true"></span>
+          <ol class="timeline">
           <li>
             <p class="when">Dec 2021 — Present</p>
             <h3>Software Engineer</h3>
@@ -228,6 +245,7 @@
             <p class="org">Kerala University</p>
           </li>
         </ol>
+        </div>
       </section>
 
       <section id="about" class="panel">
@@ -304,6 +322,6 @@
     </footer>
 
     <a class="to-top" href="#top">↑ <span>back to top</span></a>
-    <script src="./js/main.js?v=heroanim"></script>
+    <script src="./js/main.js?v=route3"></script>
   </body>
 </html>
